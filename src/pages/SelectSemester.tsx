@@ -43,7 +43,7 @@ const SelectSemester = () => {
     navigate('/dashboard');
   };
 
-  const list = semesters ?? Array.from({ length: 8 }, (_, i) => ({
+  const list = semesters?.length ? semesters : Array.from({ length: 8 }, (_, i) => ({
     id: String(i + 1),
     number: i + 1,
     title: `Semester ${romanSemester(i + 1)}`,
@@ -155,28 +155,26 @@ const SelectSemester = () => {
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-                {isLoading && !semesters
-                  ? null
-                  : list.map((s) => {
-                      const active = semester === s.number;
-                      return (
-                        <Button
-                          key={s.number}
-                          type="button"
-                          variant="ghost"
-                          onClick={() => chooseSemester(s.number)}
-                          className={`group h-28 flex-col gap-1 rounded-xl border transition-all duration-300 motion-safe:hover:-translate-y-1 focus-visible:ring-portal-cyan ${
-                            active
-                              ? 'portal-active-surface border-portal-blue text-primary-foreground shadow-portal-active'
-                              : 'border-portal-line bg-portal-glass/90 text-portal-ink shadow-portal-card hover:border-portal-blue/35 hover:bg-portal-soft-blue hover:text-portal-blue hover:shadow-portal-card-hover'
-                          }`}
-                        >
-                          <span className="font-display text-2xl font-extrabold">{String(s.number).padStart(2, '0')}</span>
-                          <span className={`text-[11px] font-semibold ${active ? 'text-primary-foreground/75' : 'text-portal-ink/50'}`}>{YEAR_LABEL[s.number - 1]}</span>
-                          <span className={`text-[10px] ${active ? 'text-primary-foreground/70' : 'text-portal-ink/45'}`}>Sem {romanSemester(s.number)}</span>
-                        </Button>
-                      );
-                    })}
+                {list.map((s) => {
+                  const active = semester === s.number;
+                  return (
+                    <Button
+                      key={s.number}
+                      type="button"
+                      variant="ghost"
+                      onClick={() => chooseSemester(s.number)}
+                      className={`group h-28 flex-col gap-1 rounded-xl border transition-all duration-300 motion-safe:hover:-translate-y-1 focus-visible:ring-portal-cyan ${
+                        active
+                          ? 'portal-active-surface border-portal-blue text-primary-foreground shadow-portal-active'
+                          : 'border-portal-line bg-portal-glass/90 text-portal-ink shadow-portal-card hover:border-portal-blue/35 hover:bg-portal-soft-blue hover:text-portal-blue hover:shadow-portal-card-hover'
+                      }`}
+                    >
+                      <span className="font-display text-2xl font-extrabold">{String(s.number).padStart(2, '0')}</span>
+                      <span className={`text-[11px] font-semibold ${active ? 'text-primary-foreground/75' : 'text-portal-ink/50'}`}>{YEAR_LABEL[s.number - 1]}</span>
+                      <span className={`text-[10px] ${active ? 'text-primary-foreground/70' : 'text-portal-ink/45'}`}>Sem {romanSemester(s.number)}</span>
+                    </Button>
+                  );
+                })}
               </div>
             )}
           </section>
