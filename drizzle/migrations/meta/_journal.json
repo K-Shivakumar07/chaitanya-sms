@@ -8,6 +8,13 @@
       "when": 1794939022466,
       "tag": "0000_restrict_selected_academic_data_access",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797426099603,
+      "tag": "0001_restrict_faculty_directory_reads",
+      "breakpoints": true
     }
   ]
 }
