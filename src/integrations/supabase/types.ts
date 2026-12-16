@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           semester: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string | null
@@ -55,6 +56,7 @@ export type Database = {
           semester: number | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           category?: string
@@ -93,6 +95,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_date?: string
           created_at?: string
@@ -147,6 +150,7 @@ export type Database = {
           subject_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           classes_attended?: number
           classes_held?: number
@@ -187,6 +191,7 @@ export type Database = {
           updated_at: string
           urgent: boolean
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -223,6 +228,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department?: string
@@ -263,6 +269,7 @@ export type Database = {
           unit_no: number | null
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -319,6 +326,7 @@ export type Database = {
           unit_no: number | null
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           faculty: string
@@ -367,6 +375,7 @@ export type Database = {
           number: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -395,6 +404,7 @@ export type Database = {
           semester: number
           short_name: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -430,6 +440,7 @@ export type Database = {
           topics: string[]
           unit_no: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hours?: number
@@ -475,6 +486,7 @@ export type Database = {
           subject_id: string | null
           subject_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day: string
@@ -520,6 +532,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
